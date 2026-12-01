@@ -1,0 +1,21 @@
+SEO & AdSense growth plan
+
+A. Pehle 30 din
+- Har tool page par 600+ words tak content badhayein (examples, tips, "kab use karein").
+- Har hafte 2-3 blog posts likhein (800+ words), aur har post se 2-3 tools ko link karein.
+- Search Console mein sitemap submit karein; har naye page par "Request indexing" dabayein.
+- 20+ quality pages aur 10+ blog posts ke baad AdSense apply karein.
+
+B. Blog topics (keyword = title)
+Wedding: shaadi card wording in urdu | walima card wording | mehndi function ideas | wedding budget kaise banayen | barat ke intezamat checklist | salami ka hisaab kaise rakhein | rishta biodata sample | rishta ke liye kya poochna chahiye
+Career: cv kaise banayen fresh graduate | cover letter sample for job | experience letter format | salary slip kya hoti hai | invoice kaise banayen freelancer | quotation aur invoice mein farq | interview questions in pakistan
+Student: assignment title page format | assignment kaise likhein | roll number slip kya hai | study timetable kaise banayen | exam preparation tips | flashcards se yaad karne ka tareeqa
+Islamic: namaz ke auqat kaise maloom karein | qibla direction kaise pata karein | masnoon duain list | jumma mubarak messages
+Creator: youtube thumbnail size aur tips | link in bio kya hota hai | instagram bio ideas urdu | urdu shayari for whatsapp status | whatsapp business catalog kaise banayen
+Daily: monthly ration list pakistan | grocery budget tips | eid card ideas | birthday wishes in urdu
+
+C. Technical checklist
+- Har page ka title 60 characters ke andar, description 150 ke andar.
+- Images par alt text; page speed 90+ (Cloudflare Pages par achha rehta hai).
+- Backlinks: Facebook groups, Pinterest (tool screenshots), YouTube shorts demo, Quora jawab.
+- Search Console mein queries dekhein aur jo keywords 8-20 position par hon unke pages ko improve karein.
