@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DesiHub Tools - Free Online Tools</title>
+<meta name="description" content="Free online tools: word counter, case converter, password generator, Base64, JSON formatter.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#667;--accent:#4f46e5;--border:#e3e6ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--text:#eceefa;--muted:#99a;--accent:#818cf8;--border:#2a3050}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:16px 24px;background:var(--card);border-bottom:1px solid var(--border)}
+h1{margin:0;font-size:22px;color:var(--accent)}
+.tag{color:var(--muted);font-size:13px;margin:2px 0 0}
+main{max-width:1000px;margin:24px auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h2{margin:0 0 12px;font-size:17px}
+textarea,input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;resize:vertical}
+textarea{min-height:110px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+button{padding:8px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;font-size:14px}
+button:hover{opacity:.9}
+.stats{display:flex;gap:16px;margin-top:10px;color:var(--muted);font-size:14px}
+.stats b{color:var(--text);font-size:18px}
+.out{margin-top:10px;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 24px 70px}
+/* Google Translate cleanup */
+.goog-te-banner-frame,.skiptranslate iframe.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+#google_translate_element{position:fixed;bottom:12px;right:12px;z-index:99;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:6px 8px}
+.goog-te-gadget{font-size:0!important}
+.goog-te-gadget select{font-size:14px;padding:6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DesiHub Tools</h1>
+  <p class="tag">Free online tools in your language</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Word Counter</h2>
+    <textarea id="wcIn" placeholder="Type or paste here..."></textarea>
+    <div class="stats">
+      <span><b id="nW">0</b> words</span>
+      <span><b id="nC">0</b> characters</span>
+      <span><b id="nS">0</b> sentences</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Case Converter</h2>
+    <textarea id="ccIn" placeholder="Type or paste here..."></textarea>
+    <div class="row">
+      <button onclick="cs('u')">UPPERCASE</button>
+      <button onclick="cs('l')">lowercase</button>
+      <button onclick="cs('t')">Title Case</button>
+      <button onclick="cp('ccIn')">Copy</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Password Generator</h2>
+    <div class="row" style="margin-top:0">
+      <label>Length: <b id="lenV">16</b></label>
+      <input type="range" id="len" min="8" max="64" value="16" oninput="lenV.textContent=this.value">
+    </div>
+    <div class="row">
+      <button onclick="genPw()">Generate</button>
+      <button onclick="cp('pwOut')">Copy</button>
+    </div>
+    <div class="row"><input type="text" id="pwOut" class="notranslate" translate="no" readonly></div>
+  </section>
+
+  <section class="card">
+    <h2>Base64 Encode / Decode</h2>
+    <textarea id="bIn" placeholder="Type or paste here..."></textarea>
+    <div class="row">
+      <button onclick="b64('e')">Encode</button>
+      <button onclick="b64('d')">Decode</button>
+      <button onclick="cpText('bOut')">Copy</button>
+    </div>
+    <div class="out notranslate" translate="no" id="bOut"></div>
+  </section>
+
+  <section class="card" style="grid-column:1/-1">
+    <h2>JSON Formatter</h2>
+    <textarea id="jIn" placeholder="Paste JSON here..." style="min-height:140px;font-family:ui-monospace,Consolas,monospace"></textarea>
+    <div class="row">
+      <button onclick="js('f')">Format</button>
+      <button onclick="js('m')">Minify</button>
+      <button onclick="cp('jIn')">Copy</button>
+      <span id="jErr" style="color:#e11d48"></span>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 DesiHub · Everything runs in your browser. Nothing is uploaded.</footer>
+
+<div id="google_translate_element"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+// Word counter
+$("wcIn").addEventListener("input",()=>{
+  const v=$("wcIn").value, t=v.trim();
+  $("nW").textContent=t?t.split(/\s+/).length:0;
+  $("nC").textContent=v.length;
+  $("nS").textContent=t?(t.match(/[^.!?۔؟]+[.!?۔؟]*/g)||[]).filter(s=>s.trim()).length:0;
+});
+
+// Case converter
+function cs(m){
+  const e=$("ccIn");
+  if(m==="u")e.value=e.value.toUpperCase();
+  else if(m==="l")e.value=e.value.toLowerCase();
+  else e.value=e.value.toLowerCase().replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toUpperCase());
+}
+
+// Password generator
+function genPw(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_";
+  const n=+$("len").value, a=new Uint32Array(n);
+  crypto.getRandomValues(a);
+  $("pwOut").value=Array.from(a,x=>chars[x%chars.length]).join("");
+}
+
+// Base64 (UTF-8 safe)
+function b64(m){
+  const v=$("bIn").value;
+  try{
+    if(m==="e"){
+      const bytes=new TextEncoder().encode(v);
+      let s="";bytes.forEach(b=>s+=String.fromCharCode(b));
+      $("bOut").textContent=btoa(s);
+    }else{
+      const s=atob(v.trim());
+      $("bOut").textContent=new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)));
+    }
+  }catch(e){$("bOut").textContent="Invalid input"}
+}
+
+// JSON
+function js(m){
+  $("jErr").textContent="";
+  try{
+    const o=JSON.parse($("jIn").value);
+    $("jIn").value=m==="f"?JSON.stringify(o,null,2):JSON.stringify(o);
+  }catch(e){$("jErr").textContent="Invalid JSON: "+e.message}
+}
+
+// Copy helpers
+function flash(){
+  const d=document.createElement("div");
+  d.textContent="Copied!";
+  d.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:8px 16px;border-radius:8px;z-index:9";
+  document.body.appendChild(d);setTimeout(()=>d.remove(),1200);
+}
+function cp(id){navigator.clipboard.writeText($(id).value).then(flash)}
+function cpText(id){navigator.clipboard.writeText($(id).textContent).then(flash)}
+
+genPw();
+
+// Auto-translate to visitor's browser language
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');
+  var l=(navigator.language||'en').slice(0,2);
+  var done=false;
+  try{done=sessionStorage.getItem('tr_done')}catch(e){}
+  if(l!=='en' && !done && !/googtrans/.test(document.cookie)){
+    document.cookie='googtrans=/en/'+l+';path=/';
+    document.cookie='googtrans=/en/'+l+';path=/;domain='+location.hostname;
+    try{sessionStorage.setItem('tr_done','1')}catch(e){}
+    location.reload();
+  }
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
